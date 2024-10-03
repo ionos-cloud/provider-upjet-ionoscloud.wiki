@@ -1,7 +1,9 @@
-Instructions to compile:
+## Instructions to compile:
 - Run `make submodules`
+- To re-generate crd: `make generate`
 
-1. To run locally, first create cluster, apply crds and load credentials:
+## To run locally:
+1. Create cluster, apply crds and load credentials:
 <pre>
 kind create cluster --name crossplaneexample
 kubectl create namespace crossplane-system
@@ -23,4 +25,21 @@ make run
 3. Apply crd and see if the resource is created in DCD:
 <pre>
 kubectl apply -f examples/compute/datacenter.yaml 
+</pre>
+
+## Add a new resource
+Follow guide here: https://github.com/crossplane/upjet/blob/main/docs/adding-new-resource.md
+
+## Run integration tests:
+### Locally
+<pre>
+kubectl create namespace upbound-system
+export UPTEST_EXAMPLE_LIST=examples/compute/datacenter.yaml
+make e2e
+</pre>
+### On CI:
+Leave a comment on the PR with the path to the crd you want to test:
+<pre>
+/test-examples="examples/dns"
+/test-examples="examples/compute/datacenter.yaml"
 </pre>
