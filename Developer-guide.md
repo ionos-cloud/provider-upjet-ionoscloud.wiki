@@ -17,7 +17,10 @@ kubectl create secret generic --namespace crossplane-system example-provider-sec
 kubectl apply -f examples/providerconfig/providerconfig.yaml
 </pre>
 2. Start the provider locally:
+<pre>
 make run
-
+</pre>
 3. Apply crd and see if the resource is created in DCD:
+<pre>
 kubectl apply -f examples/compute/datacenter.yaml 
+</pre>
