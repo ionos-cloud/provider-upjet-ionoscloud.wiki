@@ -2,6 +2,8 @@
 - Run `make submodules`
 - To re-generate crd: `make generate`
 
+In case `make generate` fails, try deleting .work and .cache folders.
+
 ## To run locally:
 1. Create cluster, apply crds and load credentials:
 <pre>
