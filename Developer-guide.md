@@ -43,5 +43,5 @@ make e2e
 Leave a comment on the PR with the path to the crd you want to test:
 <pre>
 /test-examples="examples/dns"
-/test-examples="examples/compute/datacenter.yaml"
+/test-examples="examples/cluster/compute/datacenter.yaml"
 </pre>
