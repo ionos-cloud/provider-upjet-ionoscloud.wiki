@@ -1,0 +1,45 @@
+### Step 1 - Bump the Terraform Provider Version
+
+Edit Makefile:
+
+```
+export TERRAFORM_PROVIDER_VERSION ?= <new version>
+export TERRAFORM_NATIVE_PROVIDER_BINARY ?= terraform-provider-ionoscloud_v<version_with_underscores>
+```
+
+### Step 2 - Register the Resource's External Name
+
+Open config/external_name.go:
+
+```
+"ionoscloud_your_new_resource": config.IdentifierFromProvider,
+```
+
+### Step 3 - Add a Resource Configurator
+
+Find (or create) the relevant config/cluster/<service>/config.go file, and its mirror in config/namespaced/<service>/config.go
+
+### Step 4 - Regenerate
+
+```
+make generate
+```
+### Step 5 - Set Up a Local Test Environment
+
+```
+kind create cluster --name crossplane-dev
+helm install crossplane crossplane-stable/crossplane --namespace crossplane-system --create-namespace --wait
+kubectl apply -f package/crds/          # your new CRDs
+make run                                # runs the provider out-of-cluster
+```
+### Step 6 - Write a Hand-Crafted Example and validate End-to-End
+Test the full lifecycle against the real API, not just that make generate succeeds:
+
+- Create — apply the example, watch kubectl get <resource> --watch until SYNCED: True, READY: True
+- Update — change a mutable field (check argumentDocs in config/provider-metadata.yaml for which fields say "Changing this forces a new resource" — avoid those), reapply, confirm the change lands both locally and in DCD/via the API
+- Delete — via kubectl delete, confirm it's actually removed at the cloud provider, not just locally
+
+
+
+
+
