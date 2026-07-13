@@ -55,7 +55,7 @@ git push origin tag vNEW_TAG
 
 - Wait for the github actions to complete in a successful manner. Example: https://github.com/ionos-cloud/provider-upjet-ionoscloud/actions/runs/29237883961
 - Check the marketplace to see if the resource was added correctly. (https://marketplace.upbound.io/providers/ionos-cloud/provider-upjet-ionoscloud/latest)
-- Go to releases on the main repo page and create a release. 
+- Go to releases on the main repo page and create a release. (https://github.com/ionos-cloud/provider-upjet-ionoscloud/releases)
 
 
 
