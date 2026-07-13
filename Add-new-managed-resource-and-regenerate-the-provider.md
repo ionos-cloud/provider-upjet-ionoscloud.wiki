@@ -41,6 +41,8 @@ Test the full lifecycle against the real API, not just that make generate succee
 
 ### Step 7 - Create a PR and wait for approval and merge
 
+Example: https://github.com/ionos-cloud/provider-upjet-ionoscloud/pull/65
+
 ### Step 8 - Release
 
 After merge create a tag from the v2 branch
@@ -51,8 +53,8 @@ git tag vNEW_TAG
 git push origin tag vNEW_TAG
 ```
 
-- Wait for the github actions to complete in a successful manner. 
-- Check the marketplace to see if the resource was added correctly. 
+- Wait for the github actions to complete in a successful manner. Example: https://github.com/ionos-cloud/provider-upjet-ionoscloud/actions/runs/29237883961
+- Check the marketplace to see if the resource was added correctly. (https://marketplace.upbound.io/providers/ionos-cloud/provider-upjet-ionoscloud/latest)
 - Go to releases on the main repo page and create a release. 
 
 
