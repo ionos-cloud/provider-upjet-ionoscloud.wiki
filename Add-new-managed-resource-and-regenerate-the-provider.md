@@ -39,7 +39,21 @@ Test the full lifecycle against the real API, not just that make generate succee
 - Update — change a mutable field (check argumentDocs in config/provider-metadata.yaml for which fields say "Changing this forces a new resource" — avoid those), reapply, confirm the change lands both locally and in DCD/via the API
 - Delete — via kubectl delete, confirm it's actually removed at the cloud provider, not just locally
 
+### Step 7 - Create a PR and wait for approval and merge
 
+### Step 8 - Release
+
+After merge create a tag from the v2 branch
+
+```
+git pull
+git tag vNEW_TAG
+git push origin tag vNEW_TAG
+```
+
+- Wait for the github actions to complete in a successful manner. 
+- Check the marketplace to see if the resource was added correctly. 
+- Go to releases on the main repo page and create a release. 
 
 
 
