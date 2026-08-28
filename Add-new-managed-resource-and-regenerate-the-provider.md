@@ -7,6 +7,14 @@ export TERRAFORM_PROVIDER_VERSION ?= <new version>
 export TERRAFORM_NATIVE_PROVIDER_BINARY ?= terraform-provider-ionoscloud_v<version_with_underscores>
 ```
 
+Edit go.mod:
+
+```
+github.com/ionos-cloud/terraform-provider-ionoscloud/v6 <new version>
+```
+
+Then run `go mod tidy`
+
 ### Step 2 - Register the Resource's External Name
 
 Open config/external_name.go:
