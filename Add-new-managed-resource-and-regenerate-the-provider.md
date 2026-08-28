@@ -25,7 +25,7 @@ Open config/external_name.go:
 
 ### Step 3 - Add a Resource Configurator
 
-Find (or create) the relevant config/cluster/<service>/config.go file, and its mirror in config/namespaced/<service>/config.go
+Find (or create) the relevant `config/cluster/<service>/config.go` file, and its mirror in `config/namespaced/<service>/config.go`
 
 ### Step 4 - Regenerate
 
